@@ -114,7 +114,6 @@ def determine_excel_type(types):
 
 
 def normalize_booleans(values):
-    normalized = []
 
     for value in values:
         if value is None or value == '':
@@ -123,6 +122,7 @@ def normalize_booleans(values):
             normalized.append(bool(value))
 
     return normalized
+    normalized = []
 
 
 def normalize_dates(values, datemode=0):
