@@ -130,23 +130,24 @@ def normalize_dates(values, datemode=0):
     Normalize a column of date cells.
     """
     normalized = []
-
-    for v in values:
-        if not v:
+    
+    for value in values:
+        if value is None or value == '':
             normalized.append(None)
-            continue
-
-        v_tuple = xlrd.xldate.xldate_as_datetime(v, datemode).timetuple()
-
-        if v_tuple[3:6] == (0, 0, 0):
-            # Date only
-            normalized.append(datetime.date(*v_tuple[:3]))
-        elif v_tuple[:3] == (0, 0, 0):
-            normalized.append(datetime.time(*v_tuple[3:6]))
         else:
-            # Date and time
-            normalized.append(datetime.datetime(*v_tuple[:6]))
-
+            # Convert Excel date to tuple
+            v_tuple = xlrd.xldate_as_tuple(value, datemode)
+            
+            # Check if it's just a time (date portion is 1900-01-01)
+            if v_tuple[:3] == (1900, 1, 1):
+                normalized.append(datetime.time(*v_tuple[3:6]))
+            # Check if it's just a date (time portion is 00:00:00)
+            elif v_tuple[3:6] == (0, 0, 0):
+                normalized.append(datetime.date(*v_tuple[:3]))
+            else:
+                # Date and time
+                normalized.append(datetime.datetime(*v_tuple[:6]))
+    
     return normalized
 
 
