@@ -32,8 +32,7 @@ def from_xls(cls, path, sheet=None, skip_lines=0, header=True, encoding_override
     if hasattr(path, 'read'):
         book = xlrd.open_workbook(file_contents=path.read(), encoding_override=encoding_override)
     else:
-        with open(path, 'rb') as f:
-            book = xlrd.open_workbook(file_contents=f.read(), encoding_override=encoding_override)
+        pass
 
     multiple = agate.utils.issequence(sheet)
     if multiple:
