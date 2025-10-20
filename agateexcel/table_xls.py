@@ -100,17 +100,21 @@ def determine_excel_type(types):
     """
     Determine the correct type for a column from a list of cell types.
     """
-    types_set = set(types)
-    types_set.discard(xlrd.biffh.XL_CELL_EMPTY)
-
-    # Normalize mixed types to text
-    if len(types_set) > 1:
+    # Filter out empty/blank cells
+    non_empty_types = [t for t in types if t != xlrd.biffh.XL_CELL_EMPTY and t != xlrd.biffh.XL_CELL_BLANK]
+    
+    if not non_empty_types:
         return xlrd.biffh.XL_CELL_TEXT
-
-    try:
-        return types_set.pop()
-    except KeyError:
-        return xlrd.biffh.XL_CELL_EMPTY
+    
+    # Priority order: Date > Boolean > Number > Text
+    if xlrd.biffh.XL_CELL_DATE in non_empty_types:
+        return xlrd.biffh.XL_CELL_DATE
+    elif xlrd.biffh.XL_CELL_BOOLEAN in non_empty_types:
+        return xlrd.biffh.XL_CELL_BOOLEAN
+    elif xlrd.biffh.XL_CELL_NUMBER in non_empty_types:
+        return xlrd.biffh.XL_CELL_NUMBER
+    else:
+        return xlrd.biffh.XL_CELL_TEXT
 
 
 def normalize_booleans(values):
