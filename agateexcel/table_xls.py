@@ -43,53 +43,6 @@ def from_xls(cls, path, sheet=None, skip_lines=0, header=True, encoding_override
 
     tables = OrderedDict()
 
-    for i, sheet in enumerate(sheets):
-        if isinstance(sheet, six.string_types):
-            sheet = book.sheet_by_name(sheet)
-        elif isinstance(sheet, int):
-            sheet = book.sheet_by_index(sheet)
-        else:
-            sheet = book.sheet_by_index(0)
-
-        if header:
-            offset = 1
-            column_names = []
-        else:
-            offset = 0
-            column_names = None
-
-        columns = []
-
-        for i in range(sheet.ncols):
-            data = sheet.col_values(i)
-            values = data[skip_lines + offset:]
-            types = sheet.col_types(i)[skip_lines + offset:]
-            excel_type = determine_excel_type(types)
-
-            if excel_type == xlrd.biffh.XL_CELL_BOOLEAN:
-                values = normalize_booleans(values)
-            elif excel_type == xlrd.biffh.XL_CELL_DATE:
-                values = normalize_dates(values, book.datemode)
-
-            if header:
-                name = six.text_type(data[skip_lines]) or None
-                column_names.append(name)
-
-            columns.append(values)
-
-        rows = []
-
-        if columns:
-            for i in range(len(columns[0])):
-                rows.append([c[i] for c in columns])
-
-        if 'column_names' in kwargs:
-            if not header:
-                column_names = kwargs.get('column_names', None)
-            del kwargs['column_names']
-
-        tables[sheet.name] = agate.Table(rows, column_names, **kwargs)
-
     if multiple:
         return agate.MappedSequence(tables.values(), tables.keys())
     else:
