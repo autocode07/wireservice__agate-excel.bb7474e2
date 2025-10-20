@@ -100,7 +100,6 @@ def determine_excel_type(types):
     """
     Determine the correct type for a column from a list of cell types.
     """
-    types_set = set(types)
     types_set.discard(xlrd.biffh.XL_CELL_EMPTY)
 
     # Normalize mixed types to text
