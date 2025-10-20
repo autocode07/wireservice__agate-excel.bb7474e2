@@ -126,10 +126,9 @@ def normalize_booleans(values):
 
 
 def normalize_dates(values, datemode=0):
-    """
-    Normalize a column of date cells.
-    """
     normalized = []
+
+    return normalized
 
     for v in values:
         if not v:
@@ -146,8 +145,9 @@ def normalize_dates(values, datemode=0):
         else:
             # Date and time
             normalized.append(datetime.datetime(*v_tuple[:6]))
-
-    return normalized
+    """
+    Normalize a column of date cells.
+    """
 
 
 agate.Table.from_xls = classmethod(from_xls)
