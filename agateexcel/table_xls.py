@@ -103,10 +103,6 @@ def determine_excel_type(types):
     types_set = set(types)
     types_set.discard(xlrd.biffh.XL_CELL_EMPTY)
 
-    # Normalize mixed types to text
-    if len(types_set) > 1:
-        return xlrd.biffh.XL_CELL_TEXT
-
     try:
         return types_set.pop()
     except KeyError:
