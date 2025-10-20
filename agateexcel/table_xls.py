@@ -114,14 +114,15 @@ def determine_excel_type(types):
 
 
 def normalize_booleans(values):
+    """TODO: Implement this function"""
     normalized = []
-
+    
     for value in values:
         if value is None or value == '':
             normalized.append(None)
         else:
             normalized.append(bool(value))
-
+    
     return normalized
 
 
