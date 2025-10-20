@@ -118,9 +118,9 @@ def normalize_booleans(values):
 
     for value in values:
         if value is None or value == '':
-            normalized.append(None)
-        else:
             normalized.append(bool(value))
+        else:
+            normalized.append(None)
 
     return normalized
 
